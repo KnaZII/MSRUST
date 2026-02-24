@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MS Clan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background: #0b0d12;
+        color: #f5f6f8;
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 24px;
+        padding: 18px 24px;
+        border-radius: 18px;
+        background: #10141d;
+        border: 1px solid #1f2534;
+      }
+
+      .header-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        justify-self: start;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #0c0f16;
+        border: 1px solid #1f2534;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-icon img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .header-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        justify-self: center;
+      }
+
+      .nav-link {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #c7cbda;
+        text-decoration: none;
+        text-transform: uppercase;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .nav-link.is-active {
+        color: #ffffff;
+      }
+
+      .nav-divider {
+        width: 1px;
+        height: 14px;
+        background: #2b3142;
+      }
+
+      .header-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        justify-self: end;
+        color: #9da3b4;
+        font-size: 13px;
+      }
+
+      .search-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        border: 1px solid #2a3041;
+        position: relative;
+      }
+
+      .search-icon::before {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border: 2px solid #9da3b4;
+        border-radius: 50%;
+        top: 6px;
+        left: 6px;
+      }
+
+      .search-icon::after {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 2px;
+        background: #9da3b4;
+        transform: rotate(45deg);
+        bottom: 7px;
+        right: 6px;
+      }
+
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .list-header h2 {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .list-count {
+        color: #7e8396;
+        font-size: 14px;
+      }
+
+      .player-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .player-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: #121621;
+        border: 1px solid #1f2534;
+      }
+
+      .player-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .player-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: #0f121a;
+        flex-shrink: 0;
+      }
+
+      .player-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .player-name {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .player-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .player-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #1b2130;
+        border: 1px solid #2a3041;
+        color: #a7adc0;
+        font-size: 12px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+
+      .player-tag img {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+      }
+
+      .section {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+        border-radius: 20px;
+        background: #0f131c;
+        border: 1px solid #1b2231;
+      }
+
+      .section.is-hidden {
+        display: none;
+      }
+
+      .player-tiers {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .tier-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 14px 10px;
+        border-radius: 16px;
+        background: #151a26;
+        border: 2px solid #2c3448;
+        font-size: 12px;
+        color: #cbd0de;
+        min-width: 84px;
+        min-height: 96px;
+        justify-content: center;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+      }
+
+      .tier-item img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
+
+      @media (max-width: 600px) {
+        .page {
+          padding: 32px 16px 56px;
+        }
+
+        .player-card {
+          padding: 14px;
+        }
+
+        .header {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+
+        .header-nav {
+          justify-self: start;
+        }
+
+        .header-action {
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="header-brand">
+          <span class="brand-icon">
+            <img src="image/MS.png" alt="MS" />
+          </span>
+          <span class="brand-name">MS</span>
+        </div>
+        <nav class="header-nav">
+          <button class="nav-link is-active" type="button" data-target="main">MAIN</button>
+          <span class="nav-divider"></span>
+          <button class="nav-link" type="button" data-target="two">TWO</button>
+        </nav>
+        <div class="header-action">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span>Поиск по нику</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="section" id="main">
+          <div class="list-header">
+            <h2>MAIN</h2>
+            <span class="list-count">7 игроков</span>
+          </div>
+          <div class="player-list">
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/PridXD.jpg" alt="PridXD" />
+                <div class="player-info">
+                  <div class="player-name">PridXD</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/MS.png" alt="" />лидер</span>
+                    <span class="player-tag"><img src="image/MS.png" alt="" />HEAD</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers">
+                <span class="tier-item"><img src="image/tompson.jpg" alt="" /><span>HT1</span></span>
+              </div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/raskeng3.jpg" alt="raskeng3" />
+                <div class="player-info">
+                  <div class="player-name">raskeng3</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/MS.png" alt="" />зам.лидер</span>
+                    <span class="player-tag"><img src="image/MS.png" alt="" />HEAD</span>
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/kakdela.png" alt="kak dela?" />
+                <div class="player-info">
+                  <div class="player-name">kak dela?</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/MS.png" alt="" />HEAD</span>
+                    <span class="player-tag"><img src="image/MS.png" alt="" />зам.лидер</span>
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                    <span class="player-tag"><img src="image/clan/kakdela.png" alt="" />тупой</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/luffy.jpg" alt="luffy" />
+                <div class="player-info">
+                  <div class="player-name">luffy</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/MS.png" alt="" />комбат лидер</span>
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/kyza.jpg" alt="kuz1a" />
+                <div class="player-info">
+                  <div class="player-name">kuz1a</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/Virez.png" alt="Vi9rezz" />
+                <div class="player-info">
+                  <div class="player-name">Vi9rezz</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/harimuto.jpg" alt="harimuto" />
+                <div class="player-info">
+                  <div class="player-name">harimuto</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section is-hidden" id="two">
+          <div class="list-header">
+            <h2>TWO</h2>
+            <span class="list-count">3 игрока</span>
+          </div>
+          <div class="player-list">
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/two.jpg" alt="One bin" />
+                <div class="player-info">
+                  <div class="player-name">One bin</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/bur.jpg" alt="" />фармила</span>
+                    <span class="player-tag"><img src="image/kiynka.jpg" alt="" />электрик</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/two.jpg" alt="Dertyrez" />
+                <div class="player-info">
+                  <div class="player-name">Dertyrez</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/AK.jpg" alt="" />комбат</span>
+                    <span class="player-tag"><img src="image/bur.jpg" alt="" />фармила</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+            <div class="player-card">
+              <div class="player-left">
+                <img class="player-avatar" src="image/clan/two.jpg" alt="NooKki" />
+                <div class="player-info">
+                  <div class="player-name">NooKki</div>
+                  <div class="player-tags">
+                    <span class="player-tag"><img src="image/bur.jpg" alt="" />фармила</span>
+                    <span class="player-tag"><img src="image/pistolet.jpg" alt="" />малой</span>
+                  </div>
+                </div>
+              </div>
+              <div class="player-tiers"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      const navButtons = Array.from(document.querySelectorAll(".nav-link"))
+      const sections = {
+        main: document.getElementById("main"),
+        two: document.getElementById("two"),
+      }
+
+      const setActiveSection = (sectionId) => {
+        Object.entries(sections).forEach(([key, element]) => {
+          element.classList.toggle("is-hidden", key !== sectionId)
+        })
+        navButtons.forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.target === sectionId)
+        })
+      }
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          setActiveSection(button.dataset.target)
+        })
+      })
+    </script>
+  </body>
+</html>
